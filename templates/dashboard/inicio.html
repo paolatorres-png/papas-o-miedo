@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}Dashboard{% endblock %}
+{% block contenido %}
+<nav class="navbar navbar-dark bg-dark px-3">
+  <span class="navbar-brand">Papas o Miedo</span>
+  <div class="d-flex align-items-center gap-3 text-white">
+    <span>{{ user.get_full_name|default:user.username }} {% if user.rol %}({{ user.rol.nombre_rol }}){% endif %}</span>
+    <form method="post" action="{% url 'logout' %}" class="m-0">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-outline-light btn-sm">Cerrar sesión</button>
+    </form>
+  </div>
+</nav>
+<div class="container py-4">
+  <h3>Bienvenido, {{ user.first_name|default:user.username }}</h3>
+  <p class="text-muted">Panel principal — Sprint 1</p>
+  <div class="row g-3">
+    {% if user.rol and user.rol.nombre_rol == "ADMINISTRADOR" %}
+      <div class="col-md-4"><div class="card p-3 text-muted">Gestión de usuarios (próximamente)</div></div>
+      <div class="col-md-4"><div class="card p-3 text-muted">Categorías y productos (próximamente)</div></div>
+      <div class="col-md-4"><div class="card p-3 text-muted">Informes de ventas (próximamente)</div></div>
+    {% elif user.rol and user.rol.nombre_rol == "VENDEDOR" %}
+      <div class="col-md-4"><div class="card p-3 text-muted">Clientes (próximamente)</div></div>
+      <div class="col-md-4"><div class="card p-3 text-muted">Pedidos recibidos (próximamente)</div></div>
+    {% else %}
+      <div class="col-12"><div class="alert alert-info">Tu cuenta no tiene un rol asignado aún.</div></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

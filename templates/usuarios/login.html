@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block contenido %}
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="card shadow-sm p-4" style="max-width: 420px; width: 100%;">
+    <h4 class="mb-3">Iniciar sesión</h4>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger py-2">{{ form.non_field_errors.0 }}</div>
+      {% endif %}
+      <div class="mb-3">
+        <label class="form-label" for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+        {{ form.username }}
+        {% for e in form.username.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+        {{ form.password }}
+        {% for e in form.password.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="form-check mb-3">
+        {{ form.recordarme }}
+        <label class="form-check-label" for="{{ form.recordarme.id_for_label }}">{{ form.recordarme.label }}</label>
+      </div>
+      <button type="submit" class="btn btn-dark w-100">Ingresar</button>
+      <div class="text-center mt-3">
+        <span class="text-muted small">¿Olvidaste tu contraseña? (próximamente)</span>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
