@@ -1,30 +1,65 @@
 {% extends "base.html" %}
-{% block titulo %}Dashboard{% endblock %}
+{% block titulo %}Panel principal | Papas o Miedo{% endblock %}
 {% block contenido %}
-<nav class="navbar navbar-dark bg-dark px-3">
-  <span class="navbar-brand">Papas o Miedo</span>
-  <div class="d-flex align-items-center gap-3 text-white">
-    <span>{{ user.get_full_name|default:user.username }} {% if user.rol %}({{ user.rol.nombre_rol }}){% endif %}</span>
-    <form method="post" action="{% url 'logout' %}" class="m-0">
-      {% csrf_token %}
-      <button type="submit" class="btn btn-outline-light btn-sm">Cerrar sesión</button>
-    </form>
-  </div>
-</nav>
-<div class="container py-4">
-  <h3>Bienvenido, {{ user.first_name|default:user.username }}</h3>
-  <p class="text-muted">Panel principal — Sprint 1</p>
-  <div class="row g-3">
-    {% if user.rol and user.rol.nombre_rol == "ADMINISTRADOR" %}
-      <div class="col-md-4"><div class="card p-3 text-muted">Gestión de usuarios (próximamente)</div></div>
-      <div class="col-md-4"><div class="card p-3 text-muted">Categorías y productos (próximamente)</div></div>
-      <div class="col-md-4"><div class="card p-3 text-muted">Informes de ventas (próximamente)</div></div>
-    {% elif user.rol and user.rol.nombre_rol == "VENDEDOR" %}
-      <div class="col-md-4"><div class="card p-3 text-muted">Clientes (próximamente)</div></div>
-      <div class="col-md-4"><div class="card p-3 text-muted">Pedidos recibidos (próximamente)</div></div>
-    {% else %}
-      <div class="col-12"><div class="alert alert-info">Tu cuenta no tiene un rol asignado aún.</div></div>
-    {% endif %}
+<div class="container-fluid min-vh-100 bg-light">
+  <div class="row min-vh-100">
+    <aside class="col-12 col-md-3 col-lg-2 bg-dark text-white p-3 p-lg-4">
+      <a class="navbar-brand fw-semibold text-white d-block mb-4" href="{% url 'dashboard' %}">Papas o Miedo</a>
+      <div class="small text-white-50 mb-2">NAVEGACIÓN</div>
+      <nav class="nav nav-pills flex-column gap-1" aria-label="Navegación principal">
+        <a class="nav-link active" href="{% url 'dashboard' %}">Resumen</a>
+        <span class="nav-link text-white-50">Pedidos</span>
+        <span class="nav-link text-white-50">Clientes</span>
+        <span class="nav-link text-white-50">Productos y menú</span>
+      </nav>
+    </aside>
+
+    <div class="col-12 col-md-9 col-lg-10">
+      <header class="bg-white border-bottom px-3 px-lg-5 py-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <span class="small text-muted">{{ user.nombres|default:user.nombreUsuario }} · {{ rol_nombre }}</span>
+        <div class="d-flex align-items-center gap-2">
+          <a class="btn btn-outline-dark btn-sm" href="{% url 'cambiar_contrasena' %}">Cambiar contraseña</a>
+          <form method="post" action="{% url 'logout' %}" class="m-0">
+            {% csrf_token %}
+            <button class="btn btn-dark btn-sm" type="submit">Cerrar sesión</button>
+          </form>
+        </div>
+      </header>
+
+      <main class="container-fluid px-3 px-lg-5 py-4 py-lg-5">
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-success py-2" role="status">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+
+        <div class="mb-4">
+          <h1 class="h3 mb-1">Panel principal</h1>
+          <p class="text-muted mb-0">Bienvenido, {{ user.nombres|default:user.nombreUsuario }}.</p>
+        </div>
+
+        <section class="card border-0 shadow-sm" aria-labelledby="modulos-titulo">
+          <div class="card-header bg-white py-3">
+            <h2 class="h6 mb-0" id="modulos-titulo">Módulos</h2>
+          </div>
+          <div class="list-group list-group-flush">
+            <div class="list-group-item px-3 px-lg-4 py-3">
+              <h3 class="h6 mb-1">Pedidos</h3>
+              <p class="small text-muted mb-0">Consulta y seguimiento de pedidos recibidos.</p>
+            </div>
+            <div class="list-group-item px-3 px-lg-4 py-3">
+              <h3 class="h6 mb-1">Clientes</h3>
+              <p class="small text-muted mb-0">Registro e información de clientes.</p>
+            </div>
+            <div class="list-group-item px-3 px-lg-4 py-3">
+              <h3 class="h6 mb-1">Productos y menú</h3>
+              <p class="small text-muted mb-0">Productos, categorías y menú digital.</p>
+            </div>
+          </div>
+        </section>
+        <p class="small text-muted mt-3 mb-0">Los módulos aún no están conectados a datos.</p>
+      </main>
+    </div>
   </div>
 </div>
 {% endblock %}

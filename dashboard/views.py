@@ -1,7 +1,19 @@
-from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
-# Create your views here.
+
+
 @login_required
 def inicio(request):
-    return render(request, "dashboard/inicio.html")
+    rol = request.user.rol
+    rol_nombre = (
+        "Administrador"
+        if request.user.is_superuser
+        else rol.nombre_rol.title()
+        if rol
+        else "Sin rol"
+    )
+    return render(
+        request,
+        "dashboard/inicio.html",
+        {"rol_nombre": rol_nombre},
+    )
