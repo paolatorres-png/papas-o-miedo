@@ -5,44 +5,6 @@
 
 {% block contenido %}
 
-<div class="sidebar">
-
-    <div class="logo">
-        <h4>PAPAS <span>O MIEDO</span></h4>
-        <small>Panel administrativo</small>
-    </div>
-
-    <div class="menu">
-        <a href="{% url 'dashboard' %}">Inicio</a>
-        <a href="{% url 'listar_categorias' %}" class="activo">Categorías</a>
-        <a href="#">Productos</a>
-        <a href="#">Pedidos</a>
-        <a href="#">Informes</a>
-    </div>
-
-    <div class="mt-4">
-        <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-outline-light w-100">
-                Cerrar sesión
-            </button>
-        </form>
-    </div>
-
-</div>
-
-
-<div class="contenido-principal">
-
-    <div class="encabezado">
-        <div>
-            <h4 class="mb-1">Gestión de categorías</h4>
-            <small class="text-muted">
-                Registro y administración de categorías
-            </small>
-        </div>
-    </div>
-
 
     <div class="mb-4">
         <h3>{{ titulo }}</h3>
@@ -102,7 +64,5 @@
         </form>
 
     </div>
-
-</div>
 
 {% endblock %}

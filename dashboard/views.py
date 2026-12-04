@@ -7,8 +7,11 @@ from django.contrib import messages
 
 @login_required
 def inicio(request):
-    return render(request, "dashboard/inicio.html")
-
+    return render(request, "dashboard/inicio.html", {
+        "seccion_activa": "inicio",
+        "titulo_pagina": "Panel principal",
+        "descripcion_pagina": "Resumen general de Papas o Miedo"
+    })
 
 # Listar categorías
 @login_required
@@ -16,7 +19,10 @@ def listar_categorias(request):
     categorias = Categoria.objects.all()
 
     return render(request, "dashboard/categorias/listar.html", {
-        "categorias": categorias
+        "categorias": categorias,
+        "seccion_activa": "categorias",
+        "titulo_pagina": "Gestión de categorías",
+        "descripcion_pagina": "Administra las categorías de productos"
     })
 
 
@@ -34,9 +40,12 @@ def crear_categoria(request):
         formulario = CategoriaForm()
 
     return render(request, "dashboard/categorias/formulario.html", {
-        "formulario": formulario,
-        "titulo": "Nueva categoría"
-    })
+    "formulario": formulario,
+    "titulo": "Nueva categoría",
+    "seccion_activa": "categorias",
+    "titulo_pagina": "Gestión de categorías",
+    "descripcion_pagina": "Registro y administración de categorías"
+})
 
 
 # Editar categoría
@@ -55,9 +64,12 @@ def editar_categoria(request, id_categoria):
         formulario = CategoriaForm(instance=categoria)
 
     return render(request, "dashboard/categorias/formulario.html", {
-        "formulario": formulario,
-        "titulo": "Editar categoría"
-    })
+    "formulario": formulario,
+    "titulo": "Editar categoría",
+    "seccion_activa": "categorias",
+    "titulo_pagina": "Gestión de categorías",
+    "descripcion_pagina": "Actualización de información de categorías"
+})
 
 
 # Eliminar categoría
@@ -72,5 +84,17 @@ def eliminar_categoria(request, id_categoria):
         return redirect("listar_categorias")
 
     return render(request, "dashboard/categorias/eliminar.html", {
-        "categoria": categoria
+    "categoria": categoria,
+    "seccion_activa": "categorias",
+    "titulo_pagina": "Gestión de categorías",
+    "descripcion_pagina": "Desactivación de registros"
+})
+
+# Mostrar productos
+@login_required
+def listar_productos(request):
+    return render(request, "dashboard/productos.html", {
+        "seccion_activa": "productos",
+        "titulo_pagina": "Gestión de productos",
+        "descripcion_pagina": "Consulta el inventario de Papas o Miedo"
     })

@@ -1,0 +1,18 @@
+
+<div class="encabezado">
+
+    <div>
+        <h4 class="mb-1">{{ titulo_pagina }}</h4>
+
+        <small class="text-muted">
+            {{ descripcion_pagina }}
+        </small>
+    </div>
+
+    <div>
+        <strong>
+            {{ user.get_full_name|default:user.username }}
+        </strong>
+    </div>
+
+</div>

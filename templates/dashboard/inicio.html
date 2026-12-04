@@ -5,64 +5,6 @@
 
 {% block contenido %}
 
-<div class="sidebar">
-
-    <div class="logo">
-        <h4>PAPAS <span>O MIEDO</span></h4>
-        <small>Panel administrativo</small>
-    </div>
-
-    <div class="menu">
-        <a href="{% url 'dashboard' %}" class="activo">Inicio</a>
-
-        {% if user.rol and user.rol.nombre_rol == "ADMINISTRADOR" %}
-            <a href="#">Usuarios</a>
-            <a href="{% url 'listar_categorias' %}">Categorías</a>
-            <a href="#">Productos</a>
-            <a href="#">Menú digital</a>
-            <a href="#">Informes de ventas</a>
-        {% elif user.rol and user.rol.nombre_rol == "VENDEDOR" %}
-            <a href="#">Clientes</a>
-            <a href="#">Pedidos</a>
-        {% endif %}
-    </div>
-
-    <div class="mt-4">
-        <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-outline-light w-100">
-                Cerrar sesión
-            </button>
-        </form>
-    </div>
-
-</div>
-
-
-<div class="contenido-principal">
-
-    <div class="encabezado">
-        <div>
-            <h4 class="mb-1">Panel principal</h4>
-            <small class="text-muted">
-                Bienvenido al sistema de Papas o Miedo
-            </small>
-        </div>
-
-        <div>
-            <strong>{{ user.get_full_name|default:user.username }}</strong>
-            <br>
-            <small class="text-muted">
-                {% if user.rol %}
-                    {{ user.rol.nombre_rol }}
-                {% else %}
-                    Usuario
-                {% endif %}
-            </small>
-        </div>
-    </div>
-
-
     <div class="mb-4">
         <h3>¡Hola, {{ user.first_name|default:user.username }}!</h3>
         <p class="text-muted">
@@ -117,7 +59,5 @@
             del sistema de gestión de Papas o Miedo.
         </p>
     </div>
-
-</div>
 
 {% endblock %}
