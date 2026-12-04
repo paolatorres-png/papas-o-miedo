@@ -1,0 +1,145 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Categorías | Papas o Miedo{% endblock %}
+
+{% block contenido %}
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h4>PAPAS <span>O MIEDO</span></h4>
+        <small>Panel administrativo</small>
+    </div>
+
+    <div class="menu">
+        <a href="{% url 'dashboard' %}">Inicio</a>
+        <a href="{% url 'listar_categorias' %}" class="activo">Categorías</a>
+        <a href="#">Productos</a>
+        <a href="#">Pedidos</a>
+        <a href="#">Informes</a>
+    </div>
+
+    <div class="mt-4">
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-light w-100">
+                Cerrar sesión
+            </button>
+        </form>
+    </div>
+
+</div>
+
+
+<div class="contenido-principal">
+
+    <div class="encabezado">
+        <div>
+            <h4 class="mb-1">Gestión de categorías</h4>
+            <small class="text-muted">
+                Administra las categorías de tus productos
+            </small>
+        </div>
+
+        <a href="{% url 'dashboard' %}" class="btn btn-outline-dark">
+            Volver al inicio
+        </a>
+    </div>
+
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+
+        <div>
+            <h3>Categorías</h3>
+            <p class="text-muted mb-0">
+                Consulta y administra las categorías registradas.
+            </p>
+        </div>
+
+        <a href="{% url 'crear_categoria' %}" class="btn-rojo">
+            + Nueva categoría
+        </a>
+
+    </div>
+
+
+    <div class="tabla-contenedor">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for categoria in categorias %}
+
+                    <tr>
+                        <td>{{ categoria.id_categoria }}</td>
+
+                        <td>
+                            <strong>{{ categoria.nombre }}</strong>
+                        </td>
+
+                        <td>{{ categoria.descripcion|default:"Sin descripción" }}</td>
+
+                        <td>
+                            {% if categoria.activa %}
+                                <span class="badge bg-success">Activa</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Inactiva</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="d-flex gap-2 flex-wrap">
+
+                                <a href="{% url 'editar_categoria' categoria.id_categoria %}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Editar
+                                </a>
+
+                                {% if categoria.activa %}
+                                    <a href="{% url 'eliminar_categoria' categoria.id_categoria %}"
+                                       class="btn btn-sm btn-outline-danger">
+                                        Eliminar
+                                    </a>
+                                {% endif %}
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5" class="text-center py-4">
+                            <p class="text-muted mb-0">
+                                Todavía no hay categorías registradas.
+                            </p>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

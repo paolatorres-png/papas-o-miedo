@@ -1,0 +1,252 @@
+/* =================================
+   COLORES PRINCIPALES
+================================= */
+
+:root {
+    --rojo: #c92332;
+    --rojo-oscuro: #a51d29;
+    --negro: #171717;
+    --gris: #f4f4f4;
+    --blanco: #ffffff;
+    --texto: #333333;
+}
+
+/* =================================
+   ESTILOS GENERALES
+================================= */
+
+body {
+    background-color: var(--gris);
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+/* =================================
+   BARRA LATERAL
+================================= */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background-color: var(--negro);
+    color: var(--blanco);
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 25px 15px;
+}
+
+.logo {
+    text-align: center;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #444;
+    margin-bottom: 25px;
+}
+
+.logo h4 {
+    color: var(--blanco);
+    font-weight: bold;
+    margin: 0;
+}
+
+.logo span {
+    color: var(--rojo);
+}
+
+/* =================================
+   NAVEGACIÓN
+================================= */
+
+.menu a {
+    display: block;
+    color: #cccccc;
+    text-decoration: none;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.menu a:hover,
+.menu a.activo {
+    background-color: var(--rojo);
+    color: var(--blanco);
+}
+
+/* =================================
+   CONTENIDO PRINCIPAL
+================================= */
+
+.contenido-principal {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+.encabezado {
+    background-color: var(--blanco);
+    padding: 20px 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* =================================
+   TARJETAS
+================================= */
+
+.tarjeta {
+    background-color: var(--blanco);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    height: 100%;
+}
+
+.tarjeta h6 {
+    color: #777777;
+    margin-bottom: 12px;
+}
+
+.tarjeta h3 {
+    color: var(--negro);
+    font-weight: bold;
+}
+
+/* =================================
+   BOTONES
+================================= */
+
+.btn-rojo {
+    background-color: var(--rojo);
+    color: var(--blanco);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.btn-rojo:hover {
+    background-color: var(--rojo-oscuro);
+    color: var(--blanco);
+}
+
+/* =================================
+   TABLAS
+================================= */
+
+.tabla-contenedor {
+    background-color: var(--blanco);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tabla-contenedor table {
+    vertical-align: middle;
+}
+
+/* =================================
+   DISEÑO RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+    }
+
+    .contenido-principal {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .encabezado {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+/* =================================
+   ADAPTACIÓN A DISPOSITIVOS
+================================= */
+
+/* Tablets y pantallas medianas */
+@media (max-width: 992px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .contenido-principal {
+        margin-left: 210px;
+        padding: 20px;
+    }
+}
+
+/* Celulares y pantallas pequeñas */
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .logo {
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+    }
+
+    .menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .menu a {
+        margin-bottom: 0;
+        text-align: center;
+        padding: 10px 5px;
+    }
+
+    .contenido-principal {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .encabezado {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+
+/* Celulares muy pequeños */
+@media (max-width: 480px) {
+    .menu {
+        grid-template-columns: 1fr;
+    }
+
+    .contenido-principal {
+        padding: 12px;
+    }
+
+    .tarjeta {
+        padding: 15px;
+    }
+
+    .tabla-contenedor {
+        padding: 10px;
+        overflow-x: auto;
+    }
+
+    .btn-rojo {
+        width: 100%;
+        text-align: center;
+    }
+}

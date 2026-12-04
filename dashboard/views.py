@@ -1,7 +1,76 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render
-# Create your views here.
+from .models import Categoria
+from .forms import CategoriaForm
+from django.contrib import messages
+
+
 @login_required
 def inicio(request):
     return render(request, "dashboard/inicio.html")
+
+
+# Listar categorías
+@login_required
+def listar_categorias(request):
+    categorias = Categoria.objects.all()
+
+    return render(request, "dashboard/categorias/listar.html", {
+        "categorias": categorias
+    })
+
+
+# Crear categoría
+@login_required
+def crear_categoria(request):
+    if request.method == "POST":
+        formulario = CategoriaForm(request.POST)
+
+        if formulario.is_valid():
+            formulario.save()
+            messages.success(request, "Categoría creada correctamente.")
+            return redirect("listar_categorias")
+    else:
+        formulario = CategoriaForm()
+
+    return render(request, "dashboard/categorias/formulario.html", {
+        "formulario": formulario,
+        "titulo": "Nueva categoría"
+    })
+
+
+# Editar categoría
+@login_required
+def editar_categoria(request, id_categoria):
+    categoria = get_object_or_404(Categoria, id_categoria=id_categoria)
+
+    if request.method == "POST":
+        formulario = CategoriaForm(request.POST, instance=categoria)
+
+        if formulario.is_valid():
+            formulario.save()
+            messages.success(request, "Categoría actualizada correctamente.")
+            return redirect("listar_categorias")
+    else:
+        formulario = CategoriaForm(instance=categoria)
+
+    return render(request, "dashboard/categorias/formulario.html", {
+        "formulario": formulario,
+        "titulo": "Editar categoría"
+    })
+
+
+# Eliminar categoría
+@login_required
+def eliminar_categoria(request, id_categoria):
+    categoria = get_object_or_404(Categoria, id_categoria=id_categoria)
+
+    if request.method == "POST":
+        categoria.activa = False
+        categoria.save()
+        messages.success(request, "Categoría eliminada correctamente.")
+        return redirect("listar_categorias")
+
+    return render(request, "dashboard/categorias/eliminar.html", {
+        "categoria": categoria
+    })
