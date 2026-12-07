@@ -1,65 +1,59 @@
+
 {% extends "base.html" %}
-{% block titulo %}Panel principal | Papas o Miedo{% endblock %}
+
+{% block titulo %}Inicio | Papas o Miedo{% endblock %}
+
 {% block contenido %}
-<div class="container-fluid min-vh-100 bg-light">
-  <div class="row min-vh-100">
-    <aside class="col-12 col-md-3 col-lg-2 bg-dark text-white p-3 p-lg-4">
-      <a class="navbar-brand fw-semibold text-white d-block mb-4" href="{% url 'dashboard' %}">Papas o Miedo</a>
-      <div class="small text-white-50 mb-2">NAVEGACIÓN</div>
-      <nav class="nav nav-pills flex-column gap-1" aria-label="Navegación principal">
-        <a class="nav-link active" href="{% url 'dashboard' %}">Resumen</a>
-        <span class="nav-link text-white-50">Pedidos</span>
-        <span class="nav-link text-white-50">Clientes</span>
-        <span class="nav-link text-white-50">Productos y menú</span>
-      </nav>
-    </aside>
 
-    <div class="col-12 col-md-9 col-lg-10">
-      <header class="bg-white border-bottom px-3 px-lg-5 py-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
-        <span class="small text-muted">{{ user.nombres|default:user.nombreUsuario }} · {{ rol_nombre }}</span>
-        <div class="d-flex align-items-center gap-2">
-          <a class="btn btn-outline-dark btn-sm" href="{% url 'cambiar_contrasena' %}">Cambiar contraseña</a>
-          <form method="post" action="{% url 'logout' %}" class="m-0">
-            {% csrf_token %}
-            <button class="btn btn-dark btn-sm" type="submit">Cerrar sesión</button>
-          </form>
-        </div>
-      </header>
-
-      <main class="container-fluid px-3 px-lg-5 py-4 py-lg-5">
-        {% if messages %}
-          {% for message in messages %}
-            <div class="alert alert-success py-2" role="status">{{ message }}</div>
-          {% endfor %}
-        {% endif %}
-
-        <div class="mb-4">
-          <h1 class="h3 mb-1">Panel principal</h1>
-          <p class="text-muted mb-0">Bienvenido, {{ user.nombres|default:user.nombreUsuario }}.</p>
-        </div>
-
-        <section class="card border-0 shadow-sm" aria-labelledby="modulos-titulo">
-          <div class="card-header bg-white py-3">
-            <h2 class="h6 mb-0" id="modulos-titulo">Módulos</h2>
-          </div>
-          <div class="list-group list-group-flush">
-            <div class="list-group-item px-3 px-lg-4 py-3">
-              <h3 class="h6 mb-1">Pedidos</h3>
-              <p class="small text-muted mb-0">Consulta y seguimiento de pedidos recibidos.</p>
-            </div>
-            <div class="list-group-item px-3 px-lg-4 py-3">
-              <h3 class="h6 mb-1">Clientes</h3>
-              <p class="small text-muted mb-0">Registro e información de clientes.</p>
-            </div>
-            <div class="list-group-item px-3 px-lg-4 py-3">
-              <h3 class="h6 mb-1">Productos y menú</h3>
-              <p class="small text-muted mb-0">Productos, categorías y menú digital.</p>
-            </div>
-          </div>
-        </section>
-        <p class="small text-muted mt-3 mb-0">Los módulos aún no están conectados a datos.</p>
-      </main>
-    </div>
-  </div>
+<div class="mb-4">
+    <h3>¡Hola, {{ user.first_name|default:user.username }}!</h3>
+    <p class="text-muted">
+        Aquí puedes consultar y gestionar los módulos del negocio.
+    </p>
 </div>
+
+<div class="row g-4">
+
+    <!-- Tarjeta de productos -->
+    <div class="col-12 col-md-6 col-xl-4">
+        <div class="tarjeta">
+            <h6>Productos</h6>
+            <h3>Gestión</h3>
+            <small class="text-muted">Módulo próximamente</small>
+        </div>
+    </div>
+
+    <!-- Tarjeta de categorías -->
+    <div class="col-12 col-md-6 col-xl-4">
+        <div class="tarjeta">
+            <h6>Categorías</h6>
+            <h3>Gestión</h3>
+            <a href="{% url 'listar_categorias' %}"
+               class="btn-rojo mt-2">
+                Administrar
+            </a>
+        </div>
+    </div>
+
+    <!-- Tarjeta de informes -->
+    <div class="col-12 col-md-6 col-xl-4">
+        <div class="tarjeta">
+            <h6>Informes</h6>
+            <h3>Gestión</h3>
+            <small class="text-muted">Módulo próximamente</small>
+        </div>
+    </div>
+
+</div>
+
+<!-- Información del sistema -->
+<div class="tabla-contenedor mt-4">
+    <h5>Información del sistema</h5>
+    <p class="text-muted mb-0">
+        Desde este panel puedes acceder a los diferentes módulos
+        del sistema de gestión de Papas o Miedo.
+    </p>
+</div>
+
 {% endblock %}
+x

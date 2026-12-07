@@ -1,0 +1,47 @@
+{% load static %}
+<div class="sidebar">
+
+    <div class="logo">
+
+        <img src="{% static 'img/logo_papas_o_miedo_blanco.png' %}"
+            alt="Logo Papas o Miedo"
+            class="logo-imagen">
+
+        <small>Panel administrativo</small>
+
+    </div>
+
+    <div class="menu">
+
+        <a href="{% url 'dashboard' %}"
+           class="{% if seccion_activa == 'inicio' %}activo{% endif %}">
+            Inicio
+        </a>
+
+        <a href="{% url 'listar_categorias' %}"
+           class="{% if seccion_activa == 'categorias' %}activo{% endif %}">
+            Categorías
+        </a>
+
+        <a href="{% url 'listar_productos' %}"
+           class="{% if seccion_activa == 'productos' %}activo{% endif %}">
+            Productos
+        </a>
+
+        <a href="#">Clientes</a>
+        <a href="#">Pedidos</a>
+        <a href="#">Menú digital</a>
+        <a href="#">Informes</a>
+
+    </div>
+
+    <div class="mt-4">
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-light w-100">
+                Cerrar sesión
+            </button>
+        </form>
+    </div>
+
+</div>

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block titulo %}Productos | Papas o Miedo{% endblock %}
+
+{% block contenido %}
+
+<!-- Contenido principal -->
+
+
+    <!-- Título y botón -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+
+        <div>
+            <h3>Productos</h3>
+            <p class="text-muted mb-0">
+                Visualiza los productos registrados en el sistema.
+            </p>
+        </div>
+
+        <button class="btn-rojo" disabled>
+            + Nuevo producto
+        </button>
+
+    </div>
+
+
+    <!-- Tarjetas informativas -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-md-4">
+            <div class="tarjeta">
+                <h6>Total de productos</h6>
+                <h3>--</h3>
+                <small class="text-muted">Información pendiente</small>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="tarjeta">
+                <h6>Productos activos</h6>
+                <h3>--</h3>
+                <small class="text-muted">Información pendiente</small>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="tarjeta">
+                <h6>Inventario disponible</h6>
+                <h3>--</h3>
+                <small class="text-muted">Información pendiente</small>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Tabla de productos -->
+    <div class="tabla-contenedor">
+
+        <h5 class="mb-3">Listado de productos</h5>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Fotografía</th>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td colspan="8" class="text-center py-5">
+                            <div class="text-muted">
+                                <h5>No hay productos para mostrar</h5>
+                                <p class="mb-0">
+                                    El módulo de productos está en construcción.
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+{% endblock %}

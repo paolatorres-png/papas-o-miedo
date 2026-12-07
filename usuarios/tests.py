@@ -23,6 +23,18 @@ class UsuarioSesionTests(TestCase):
 			password="ClaveSegura123!",
 		)
 
+	def test_raiz_redirige_a_login(self):
+		for request in (self.client.get, self.client.post):
+			response = request(reverse("home"))
+
+			self.assertRedirects(response, reverse("login"))
+
+	def test_login_se_muestra_en_la_ruta_login(self):
+		response = self.client.get(reverse("login"))
+
+		self.assertEqual(response.status_code, 200)
+		self.assertContains(response, f'action="{reverse("login")}"')
+
 	def test_iniciar_sesion_con_nombre_usuario(self):
 		response = self.client.post(
 			reverse("login"),
