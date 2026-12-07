@@ -1,10 +1,14 @@
-
-<!-- Menú lateral reutilizable -->
+{% load static %}
 <div class="sidebar">
 
     <div class="logo">
-        <h4>PAPAS <span>O MIEDO</span></h4>
+
+        <img src="{% static 'img/logo_papas_o_miedo_blanco.png' %}"
+            alt="Logo Papas o Miedo"
+            class="logo-imagen">
+
         <small>Panel administrativo</small>
+
     </div>
 
     <div class="menu">

@@ -5,59 +5,55 @@
 
 {% block contenido %}
 
-    <div class="mb-4">
-        <h3>¡Hola, {{ user.first_name|default:user.username }}!</h3>
-        <p class="text-muted">
-            Aquí puedes consultar y gestionar los módulos del negocio.
-        </p>
+<div class="mb-4">
+    <h3>¡Hola, {{ user.first_name|default:user.username }}!</h3>
+    <p class="text-muted">
+        Aquí puedes consultar y gestionar los módulos del negocio.
+    </p>
+</div>
+
+<div class="row g-4">
+
+    <!-- Tarjeta de productos -->
+    <div class="col-12 col-md-6 col-xl-4">
+        <div class="tarjeta">
+            <h6>Productos</h6>
+            <h3>Gestión</h3>
+            <small class="text-muted">Módulo próximamente</small>
+        </div>
     </div>
 
-
-    <div class="row g-4">
-
-        <div class="col-12 col-md-6 col-xl-3">
-            <div class="tarjeta">
-                <h6>Productos</h6>
-                <h3>Gestión</h3>
-                <small class="text-muted">Módulo próximamente</small>
-            </div>
+    <!-- Tarjeta de categorías -->
+    <div class="col-12 col-md-6 col-xl-4">
+        <div class="tarjeta">
+            <h6>Categorías</h6>
+            <h3>Gestión</h3>
+            <a href="{% url 'listar_categorias' %}"
+               class="btn-rojo mt-2">
+                Administrar
+            </a>
         </div>
-
-        <div class="col-12 col-md-6 col-xl-3">
-            <div class="tarjeta">
-                <h6>Categorías</h6>
-                <h3>Gestión</h3>
-                <a href="{% url 'listar_categorias' %}" class="btn-rojo d-inline-block mt-2">
-                    Administrar
-                </a>
-            </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-xl-3">
-            <div class="tarjeta">
-                <h6>Pedidos</h6>
-                <h3>Gestión</h3>
-                <small class="text-muted">Módulo próximamente</small>
-            </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-xl-3">
-            <div class="tarjeta">
-                <h6>Informes</h6>
-                <h3>Gestión</h3>
-                <small class="text-muted">Módulo próximamente</small>
-            </div>
-        </div>
-
     </div>
 
-
-    <div class="tabla-contenedor mt-4">
-        <h5>Información del sistema</h5>
-        <p class="text-muted mb-0">
-            Desde este panel puedes acceder a los diferentes módulos
-            del sistema de gestión de Papas o Miedo.
-        </p>
+    <!-- Tarjeta de informes -->
+    <div class="col-12 col-md-6 col-xl-4">
+        <div class="tarjeta">
+            <h6>Informes</h6>
+            <h3>Gestión</h3>
+            <small class="text-muted">Módulo próximamente</small>
+        </div>
     </div>
+
+</div>
+
+<!-- Información del sistema -->
+<div class="tabla-contenedor mt-4">
+    <h5>Información del sistema</h5>
+    <p class="text-muted mb-0">
+        Desde este panel puedes acceder a los diferentes módulos
+        del sistema de gestión de Papas o Miedo.
+    </p>
+</div>
 
 {% endblock %}
+x
