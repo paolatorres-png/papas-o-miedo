@@ -1,41 +1,60 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block titulo %}Iniciar sesión{% endblock %}
+{% block titulo %}Iniciar sesión | Papas o Miedo{% endblock %}
 
 {% block menu_lateral %}{% endblock %}
-
+{% block clase_contenido %}w-100{% endblock %}
 {% block encabezado %}{% endblock %}
 
-{% block clase_contenido %}p-0{% endblock %}
-
 {% block contenido %}
-<div class="container d-flex justify-content-center align-items-center min-vh-100">
-  <div class="card shadow-sm p-4" style="max-width: 420px; width: 100%;">
-    <h4 class="mb-3">Iniciar sesión</h4>
-    <form method="post" novalidate>
+<div class="d-flex justify-content-center align-items-center min-vh-100" style="background-color: #f4f5f7; padding: 20px;">
+  <div class="card border-0 shadow-sm p-4" style="max-width: 420px; width: 100%; border-radius: 16px; border-top: 5px solid #e11d48 !important;">
+
+    <div class="text-center mb-4">
+      <div style="background-color: #0f0f0f; display: inline-block; padding: 16px 32px; border-radius: 14px; margin-bottom: 14px;">
+        <img src="{% static 'img/logo_papas_o_miedo_blanco.png' %}" alt="Papas o Miedo" style="max-height: 80px;" onerror="this.style.display='none'">
+      </div>
+      <h4 class="fw-bold mb-1" style="color: #111827;">Iniciar sesión</h4>
+    </div>
+
+    <form method="post" action="{% url 'login' %}" novalidate>
       {% csrf_token %}
+
       {% if form.non_field_errors %}
-        <div class="alert alert-danger py-2">{{ form.non_field_errors.0 }}</div>
+        <div class="alert alert-danger py-2 small text-center">Usuario o contraseña incorrectos.</div>
       {% endif %}
+
       <div class="mb-3">
-        <label class="form-label" for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+        <label class="form-label fw-semibold small" for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
         {{ form.username }}
-        {% for e in form.username.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        {% for e in form.username.errors %}
+          <div class="text-danger small mt-1">{{ e }}</div>
+        {% endfor %}
       </div>
+
       <div class="mb-3">
-        <label class="form-label" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+        <label class="form-label fw-semibold small" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
         {{ form.password }}
-        {% for e in form.password.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        {% for e in form.password.errors %}
+          <div class="text-danger small mt-1">{{ e }}</div>
+        {% endfor %}
       </div>
-      <div class="form-check mb-3">
+
+      <div class="form-check mb-4">
         {{ form.recordarme }}
-        <label class="form-check-label" for="{{ form.recordarme.id_for_label }}">{{ form.recordarme.label }}</label>
+        <label class="form-check-label small text-muted" for="{{ form.recordarme.id_for_label }}">{{ form.recordarme.label }}</label>
       </div>
-      <button type="submit" class="btn btn-dark w-100">Ingresar</button>
+
+      <button type="submit" class="btn w-100 fw-semibold text-white py-2" style="background-color: #e11d48; border-radius: 10px;">
+        Ingresar
+      </button>
+
       <div class="text-center mt-3">
         <span class="text-muted small">¿Olvidaste tu contraseña? (próximamente)</span>
       </div>
     </form>
+
   </div>
 </div>
 {% endblock %}

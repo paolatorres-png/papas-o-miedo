@@ -10,7 +10,7 @@ class UsuarioOCorreoBackend(ModelBackend):
             return None
         try:
             user = Usuario.objects.get(
-                Q(username__iexact=username) | Q(email__iexact=username)
+                Q(nombreUsuario__iexact=username) | Q(correo__iexact=username)
             )
         except (Usuario.DoesNotExist, Usuario.MultipleObjectsReturned):
             return None

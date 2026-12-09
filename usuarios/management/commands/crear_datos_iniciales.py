@@ -20,7 +20,7 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS("Datos iniciales creados correctamente."))
 
     def _crear_usuario(self, username, email, password, rol, nombre, apellido):
-        if not Usuario.objects.filter(username=username).exists():
+        if not Usuario.objects.filter(nombreUsuario=username).exists():
             Usuario.objects.create_user(
                 username=username,
                 email=email,

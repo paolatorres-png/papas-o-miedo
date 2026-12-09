@@ -1,10 +1,8 @@
-
 {% extends "base.html" %}
 
 {% block titulo %}{{ titulo }} | Papas o Miedo{% endblock %}
 
 {% block contenido %}
-
 
     <div class="mb-4">
         <h3>{{ titulo }}</h3>
@@ -12,7 +10,6 @@
             Completa la información solicitada.
         </p>
     </div>
-
 
     <div class="tabla-contenedor">
 
@@ -29,7 +26,6 @@
                 {% endfor %}
             </div>
 
-
             <div class="mb-3">
                 <label class="form-label">Descripción</label>
                 {{ formulario.descripcion }}
@@ -39,14 +35,12 @@
                 {% endfor %}
             </div>
 
-
             <div class="form-check mb-4">
                 {{ formulario.activa }}
                 <label class="form-check-label">
                     Categoría activa
                 </label>
             </div>
-
 
             <div class="d-flex gap-2 flex-wrap">
 
